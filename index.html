@@ -1,0 +1,1563 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بحث شامل عن أنظمة الذكاء الاصطناعي الوكيل (Agentic AI)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        .intro-section {
+            padding: 30px;
+            background: #f8f9fa;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .intro-section h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.8em;
+        }
+
+        .intro-section p {
+            margin-bottom: 15px;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .tabs-container {
+            display: flex;
+            flex-wrap: wrap;
+            background: #f1f3f5;
+            border-bottom: 2px solid #dee2e6;
+            padding: 0;
+        }
+
+        .tab-button {
+            flex: 1;
+            min-width: 200px;
+            padding: 15px 20px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            color: #666;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+            text-align: center;
+        }
+
+        .tab-button:hover {
+            background: #e9ecef;
+            color: #667eea;
+        }
+
+        .tab-button.active {
+            background: white;
+            color: #667eea;
+            border-bottom-color: #667eea;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 40px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .tab-content h3 {
+            color: #667eea;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .category-description {
+            background: #e7f3ff;
+            border-right: 4px solid #667eea;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 5px;
+            line-height: 1.8;
+        }
+
+        .category-description h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        table thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        table th {
+            padding: 15px;
+            text-align: right;
+            font-weight: 600;
+            font-size: 1em;
+        }
+
+        table td {
+            padding: 15px;
+            border-bottom: 1px solid #e9ecef;
+            vertical-align: top;
+        }
+
+        table tbody tr:hover {
+            background: #f8f9fa;
+            transition: background 0.2s ease;
+        }
+
+        table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .tool-name {
+            font-weight: 600;
+            color: #667eea;
+            font-size: 1.05em;
+        }
+
+        .price-tag {
+            background: #d4edda;
+            color: #155724;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-weight: 600;
+            display: inline-block;
+            margin: 5px 0;
+        }
+
+        .price-free {
+            background: #cfe2ff;
+            color: #084298;
+        }
+
+        .price-enterprise {
+            background: #f8d7da;
+            color: #842029;
+        }
+
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .feature-list li {
+            padding: 8px 0;
+            padding-right: 25px;
+            position: relative;
+        }
+
+        .feature-list li:before {
+            content: "✓";
+            position: absolute;
+            right: 0;
+            color: #28a745;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .comparison-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        .comparison-section h4 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .comparison-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .comparison-card h5 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .comparison-card p {
+            color: #666;
+            font-size: 0.95em;
+            line-height: 1.6;
+        }
+
+        .use-cases {
+            background: #fff3cd;
+            border-right: 4px solid #ffc107;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 5px;
+        }
+
+        .use-cases h4 {
+            color: #856404;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .use-cases ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .use-cases li {
+            padding: 8px 0;
+            color: #856404;
+            padding-right: 20px;
+            position: relative;
+        }
+
+        .use-cases li:before {
+            content: "→";
+            position: absolute;
+            right: 0;
+            color: #ffc107;
+            font-weight: bold;
+        }
+
+        .recommendation-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        .recommendation-box h4 {
+            color: white;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .recommendation-box ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .recommendation-box li {
+            padding: 10px 0;
+            padding-right: 25px;
+            position: relative;
+        }
+
+        .recommendation-box li:before {
+            content: "★";
+            position: absolute;
+            right: 0;
+            color: #ffc107;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        footer {
+            background: #f1f3f5;
+            padding: 20px;
+            text-align: center;
+            color: #666;
+            border-top: 2px solid #dee2e6;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 12px;
+            background: #667eea;
+            color: white;
+            border-radius: 20px;
+            font-size: 0.85em;
+            margin: 5px 5px 5px 0;
+            font-weight: 600;
+        }
+
+        .badge-free {
+            background: #28a745;
+        }
+
+        .badge-opensource {
+            background: #17a2b8;
+        }
+
+        .badge-enterprise {
+            background: #dc3545;
+        }
+
+        .note {
+            background: #e2e3e5;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            border-right: 4px solid #667eea;
+        }
+
+        .note strong {
+            color: #667eea;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            .tab-button {
+                min-width: 150px;
+                padding: 12px 10px;
+                font-size: 0.9em;
+            }
+
+            .tab-content {
+                padding: 20px;
+            }
+
+            table {
+                font-size: 0.9em;
+            }
+
+            table th, table td {
+                padding: 10px;
+            }
+
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🤖 بحث شامل عن أنظمة الذكاء الاصطناعي الوكيل</h1>
+            <p>Agentic AI: دليل شامل للمؤسسات والفرق التقنية</p>
+        </header>
+
+        <div class="intro-section">
+            <h2>ما هو الذكاء الاصطناعي الوكيل (Agentic AI)؟</h2>
+            <p>
+                الذكاء الاصطناعي الوكيل هو نظام برمجي قادر على اتخاذ قرارات مستقلة وتنفيذ مهام معقدة ومتعددة الخطوات لتحقيق أهداف محددة بأقل قدر من التدخل البشري. على عكس الذكاء الاصطناعي التقليدي الذي يستجيب للأوامر المباشرة، يمكن للوكيل الذكي أن يحلل الهدف، ويضع خطة عمل، ويتفاعل مع بيئته، ويتعلم من النتائج لتصحيح مساره.
+            </p>
+            <p>
+                <strong>الفرق الأساسي:</strong> بدلاً من أن تطلب منه "كتابة كود"، يمكنك أن تطلب منه "إنشاء نظام تسجيل دخول كامل"، وسيقوم هو بتقسيم المهمة إلى خطوات فرعية، كتابة الكود، اختباره، وحتى محاولة إصلاح الأخطاء بنفسه.
+            </p>
+        </div>
+
+        <div class="tabs-container">
+            <button class="tab-button active" onclick="switchTab(event, 'general-agents')">الوكلاء العامون</button>
+            <button class="tab-button" onclick="switchTab(event, 'coding-ides')">محررات الأكواد</button>
+            <button class="tab-button" onclick="switchTab(event, 'frameworks')">أطر العمل</button>
+            <button class="tab-button" onclick="switchTab(event, 'automation')">أتمتة الأعمال</button>
+            <button class="tab-button" onclick="switchTab(event, 'ui-agents')">وكلاء الواجهات</button>
+            <button class="tab-button" onclick="switchTab(event, 'opensource')">Open-Source</button>
+            <button class="tab-button" onclick="switchTab(event, 'build-agent')">O"U+O­ Agent</button>
+            <button class="tab-button" onclick="switchTab(event, 'comparison')">مقارنة شاملة</button>
+        </div>
+
+        <!-- TAB 1: الوكلاء العامون -->
+        <div id="general-agents" class="tab-content active">
+            <h3>الوكلاء العامون للذكاء الاصطناعي (General Purpose AI Agents)</h3>
+            
+            <div class="category-description">
+                <h4>ما هي الوكلاء العامون؟</h4>
+                <p>
+                    هي أنظمة ذكاء اصطناعي متقدمة جداً قادرة على التعامل مع مجموعة واسعة جداً من المهام المعقدة. لا تهدف فقط لحل مشكلة محددة، بل لتكون بمثابة "مساعد رقمي متكامل" قادر على استخدام أدوات متعددة وتنسيق عمليات معقدة بشكل مستقل تماماً.
+                </p>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>الاسم</th>
+                        <th>الوصف</th>
+                        <th>الأسعار</th>
+                        <th>المميزات الرئيسية</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="tool-name">Manus (أنا)</td>
+                        <td>وكيل ذكاء اصطناعي عام يعمل ضمن بيئة معزولة مع وصول كامل للإنترنت وأدوات التطوير. قادر على تنفيذ مهام متعددة الخطوات مثل البحث المعمق، كتابة ونشر تطبيقات كاملة، تحليل البيانات، وأتمتة المهام.</td>
+                        <td><span class="price-tag">اشتراك في المنصة</span></td>
+                        <td>
+                            <ul class="feature-list">
+                                <li>تطوير تطبيقات كاملة</li>
+                                <li>بحث معمق وتحليل بيانات</li>
+                                <li>أتمتة عمليات معقدة</li>
+                                <li>تفاعل مباشر مع المستخدم</li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="tool-name">Devin AI</td>
+                        <td>وصف بأنه "أول مهندس برمجيات يعمل بالذكاء الاصطناعي". يمكنه تولي مشاريع تطوير كاملة من التخطيط إلى التنفيذ والنشر باستخدام أدوات المطورين الشائعة.</td>
+                        <td><span class="price-tag price-enterprise">$500/شهر</span></td>
+                        <td>
+                            <ul class="feature-list">
+                                <li>حل 13.86% من مشاكل GitHub الحقيقية</li>
+                                <li>كفاءة ETL 12 مرات أعلى</li>
+                                <li>بناء واختبار ونشر التطبيقات</li>
+                                <li>إصلاح الأخطاء والتدريب على نماذج AI</li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="tool-name">Adept AI</td>
+                        <td>يركز على بناء "زميل فريق" رقمي قادر على استخدام أي برنامج أو واجهة برمجية بنفس الطريقة التي يستخدمها الإنسان.</td>
+                        <td><span class="price-tag price-enterprise">تسعير مخصص</span></td>
+                        <td>
+                            <ul class="feature-list">
+                                <li>استخدام البرامج مثل الإنسان</li>
+                                <li>أتمتة سير العمل اليدوي</li>
+                                <li>دعم عمل الفريق</li>
+                                <li>تكامل مع الأدوات الموجودة</li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="tool-name">OpenAI Agents</td>
+                        <td>تعمل OpenAI على تطوير وكلاء يمكنهم استخدام جهاز الكمبيوتر الخاص بك لتنفيذ المهام (قيد التطوير).</td>
+                        <td><span class="price-tag price-free">قيد التطوير</span></td>
+                        <td>
+                            <ul class="feature-list">
+                                <li>استخدام الفأرة ولوحة المفاتيح الرقمية</li>
+                                <li>تشغيل التطبيقات تلقائياً</li>
+                                <li>ملء النماذج والنقر على الأزرار</li>
+                                <li>رؤية الشاشة والتفاعل معها</li>
+                            </ul>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="use-cases">
+                <h4>حالات الاستخدام للوكلاء العامين:</h4>
+                <ul>
+                    <li>تطوير تطبيقات ويب وموبايل كاملة من الصفر</li>
+                    <li>إدارة مشاريع معقدة متعددة المراحل</li>
+                    <li>البحث والتحليل العميق للبيانات</li>
+                    <li>أتمتة عمليات الأعمال المعقدة</li>
+                    <li>إنشاء أنظمة متكاملة بدون تدخل بشري</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- TAB 2: محررات الأكواد الوكيلة -->
+        <div id="coding-ides" class="tab-content">
+            <h3>محررات الأكواد الوكيلة (Agentic Code Editors)</h3>
+            
+            <div class="category-description">
+                <h4>ما هي محررات الأكواد الوكيلة؟</h4>
+                <p>
+                    هي محررات برمجية متقدمة تدمج قدرات الذكاء الاصطناعي مباشرة في بيئة التطوير. تتجاوز مجرد "الإكمال التلقائي" لتوفر قدرات وكيل حقيقية تفهم السياق وتقترح تحسينات وتصحح الأخطاء بشكل مستقل.
+                </p>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>الاسم</th>
+                        <th>الوصف</th>
+                        <th>الأسعار</th>
+                        <th>المميزات الرئيسية</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="tool-name">Cursor</td>
+                        <td>محرر كود مبني على VS Code مع قدرات ذكاء اصطناعي متقدمة. يوفر إكمال ذكي، شرح الكود، وإعادة هيكلة ملفات متعددة في الوقت الفعلي.</td>
+                        <td>
+                            <span class="price-tag price-free">مجاني</span>
+                            <span class="price-tag">$20/شهر (Pro)</span>
+                        </td>
+                        <td>
+                            <ul class="feature-list">
+                                <li>دعم GPT-4, Claude, Gemini</li>
+                                <li>إعادة هيكلة متعددة الملفات</li>
+                                <li>شرح الكود بلغة طبيعية</li>
+                                <li>زيادة الإنتاجية بـ 126%</li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="tool-name">Windsurf</td>
+                        <td>محرر ذكي يركز على الإنتاجية العالية مع نموذج وكيل متقدم (SWE-1.5). أرخص من Cursor مع ميزات قوية.</td>
+                        <td>
+                            <span class="price-tag price-free">مجاني</span>
+                            <span class="price-tag">$15/شهر (Pro)</span>
+                        </td>
+                        <td>
+                            <ul class="feature-list">
+                                <li>نموذج SWE-1.5 الوكيل</li>
+                                <li>500 رصيد شهري (Pro)</li>
+                                <li>دعم جميع نماذج AI الرئيسية</li>
+                                <li>أرخص من Cursor</li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="tool-name">TRAE</td>
+                        <td>محرر برمجي متقدم مع وضع SOLO الذي يحتوي على وكلاء ذكية مدمجة. يمكنك بناء فريق من الوكلاء المخصصة.</td>
+                        <td><span class="price-tag price-free">مجاني</span></td>
+                        <td>
+                            <ul class="feature-list">
+                                <li>وضع SOLO مع وكلاء مدمجة</li>
+                                <li>بناء فريق وكلاء مخصص</li>
+                                <li>إطار عمل مفتوح للوكلاء</li>
+                                <li>مصدر مفتوح وآمن</li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="tool-name">GitHub Copilot</td>
+                        <td>مساعد برمجي من GitHub/Microsoft. الآن يحتوي على "وضع وكيل" يمكنه فهم الأخطاء وإصلاحها ذاتياً.</td>
+                        <td>
+                            <span class="price-tag price-free">مجاني (محدود)</span>
+                            <span class="price-tag">$10/شهر</span>
+                        </td>
+                        <td>
+                            <ul class="feature-list">
+                                <li>وضع وكيل جديد</li>
+                                <li>فهم الأخطاء وإصلاحها</li>
+                                <li>اقتراح أوامر التنفيذ</li>
+                                <li>تكامل مع VS Code</li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="tool-name">Bolt.new</td>
+                        <td>منصة بناء تطبيقات ويب بالذكاء الاصطناعي. تحول الأوصاف النصية إلى تطبيقات كاملة مع استضافة مدمجة.</td>
+                        <td>
+                            <span class="price-tag price-free">مجاني</span>
+                            <span class="price-tag">$25/شهر (Pro)</span>
+                        </td>
+                        <td>
+                            <ul class="feature-list">
+                                <li>بناء تطبيقات من الوصف النصي</li>
+                                <li>استضافة مدمجة</li>
+                                <li>10M رمز شهري (Pro)</li>
+                                <li>دعم قاعدة بيانات</li>
+                            </ul>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="comparison-section">
+                <h4>مقارنة سريعة: Cursor vs Windsurf vs TRAE</h4>
+                <div class="comparison-grid">
+                    <div class="comparison-card">
+                        <h5>Cursor</h5>
+                        <p><strong>السعر:</strong> $20/شهر</p>
+                        <p><strong>الأفضل لـ:</strong> المطورين الذين يريدون أداة احترافية مع دعم كامل للنماذج.</p>
+                        <p><strong>الميزة الفريدة:</strong> إعادة هيكلة ملفات متعددة بسهولة.</p>
+                    </div>
+                    <div class="comparison-card">
+                        <h5>Windsurf</h5>
+                        <p><strong>السعر:</strong> $15/شهر (أرخص)</p>
+                        <p><strong>الأفضل لـ:</strong> من يريد أداة قوية برسوم أقل.</p>
+                        <p><strong>الميزة الفريدة:</strong> نموذج SWE-1.5 الوكيل المتقدم.</p>
+                    </div>
+                    <div class="comparison-card">
+                        <h5>TRAE</h5>
+                        <p><strong>السعر:</strong> مجاني تماماً</p>
+                        <p><strong>الأفضل لـ:</strong> من يريد مصدر مفتوح وبناء وكلاء مخصصة.</p>
+                        <p><strong>الميزة الفريدة:</strong> بناء فريق وكلاء خاص بك.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="use-cases">
+                <h4>حالات الاستخدام:</h4>
+                <ul>
+                    <li>تسريع كتابة الكود اليومي</li>
+                    <li>إعادة هيكلة مشاريع كبيرة</li>
+                    <li>اكتشاف وإصلاح الأخطاء</li>
+                    <li>كتابة الاختبارات تلقائياً</li>
+                    <li>توثيق الكود</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- TAB 3: أطر العمل -->
+        <div id="frameworks" class="tab-content">
+            <h3>أطر عمل بناء الوكلاء (Agent Frameworks)</h3>
+            
+            <div class="category-description">
+                <h4>ما هي أطر العمل؟</h4>
+                <p>
+                    هي مكتبات برمجية مفتوحة المصدر تمنح المطورين الأدوات اللازمة لبناء وكلاء ذكية مخصصة. بدلاً من استخدام أداة جاهزة، تستطيع بناء حلك الخاص وتخصيصه بالكامل حسب احتياجاتك.
+                </p>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>الاسم</th>
+                        <th>الوصف</th>
+                        <th>التكلفة</th>
+                        <th>حالات الاستخدام</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="tool-name">LangChain & LangGraph</td>
+                        <td>من أشهر أطر العمل مفتوحة المصدر. توفر أدوات قوية لربط نماذج اللغة الكبيرة بمصادر بيانات خارجية وإنشاء وكلاء مع ذاكرة.</td>
+                        <td><span class="badge badge-opensource">مفتوح المصدر</span></td>
+                        <td>
+                            <ul class="feature-list">
+                                <li>بناء وكلاء متقدمة</li>
+                                <li>تكامل مع APIs خارجية</li>
+                                <li>إدارة الذاكرة والسياق</li>
+                                <li>سهولة الاستخدام والتوثيق</li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="tool-name">Microsoft AutoGen</td>
+                        <td>إطار عمل قوي من مايكروسوفت مصمم خصيصاً لبناء أنظمة متعددة الوكلاء حيث تتعاون عدة وكلاء لحل المشاكل.</td>
+                        <td><span class="badge badge-opensource">مفتوح المصدر</span></td>
+                        <td>
+                            <ul class="feature-list">
+                                <li>أنظمة متعددة الوكلاء</li>
+                                <li>تعاون بين الوكلاء</li>
+                                <li>حل المشاكل المعقدة</li>
+                                <li>دعم قوي من Microsoft</li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="tool-name">CrewAI</td>
+                        <td>إطار عمل يركز على تنسيق فرق من الوكلاء الذاتيين للعمل معاً بشكل تعاوني. مناسب لإنشاء فرق عمل افتراضية.</td>
+                        <td><span class="badge badge-opensource">مفتوح المصدر</span></td>
+                        <td>
+                            <ul class="feature-list">
+                                <li>فرق وكلاء متعاونة</li>
+                                <li>توزيع المهام</li>
+                                <li>تكلفة منخفضة جداً (~$0.30 لكل مهمة)</li>
+                                <li>سهل الاستخدام</li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="tool-name">LlamaIndex</td>
+                        <td>إطار عمل متخصص في معالجة البيانات الضخمة والمستندات. يوفر أدوات قوية لبناء أنظمة استرجاع البيانات الذكية.</td>
+                        <td><span class="badge badge-opensource">مفتوح المصدر</span></td>
+                        <td>
+                            <ul class="feature-list">
+                                <li>معالجة المستندات الكبيرة</li>
+                                <li>استرجاع البيانات الذكي</li>
+                                <li>تكامل مع قواعد البيانات</li>
+                                <li>بناء محركات بحث ذكية</li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="tool-name">Botpress</td>
+                        <td>منصة لبناء روبوتات محادثة ذكية ووكيلة، مع واجهة سهلة ومكتبة تكاملات واسعة.</td>
+                        <td>
+                            <span class="badge badge-free">مجاني</span>
+                            <span class="price-tag">خطط مدفوعة متاحة</span>
+                        </td>
+                        <td>
+                            <ul class="feature-list">
+                                <li>بناء روبوتات محادثة</li>
+                                <li>تكاملات واسعة</li>
+                                <li>واجهة سهلة الاستخدام</li>
+                                <li>دعم متعدد اللغات</li>
+                            </ul>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="note">
+                <strong>ملاحظة مهمة:</strong> جميع أطر العمل المذكورة أعلاه مفتوحة المصدر، مما يعني أنك تستطيع استخدامها مجاناً. التكاليف تأتي فقط من استخدام نماذج AI المدفوعة (مثل GPT-4 أو Claude) أو خدمات الاستضافة.
+            </div>
+        </div>
+
+        <!-- TAB 4: أتمتة الأعمال -->
+        <div id="automation" class="tab-content">
+            <h3>منصات أتمتة الأعمال والعمليات (Enterprise Automation)</h3>
+            
+            <div class="category-description">
+                <h4>ما هي منصات أتمتة الأعمال؟</h4>
+                <p>
+                    هي منصات موجهة للمؤسسات والفرق التي تريد أتمتة عمليات الأعمال المعقدة بدون الحاجة لكتابة أكواد. تتيح إنشاء وكلاء ذكية تتعاون مع أدوات الأعمال الموجودة (مثل Salesforce, HubSpot, Slack, إلخ).
+                </p>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>الاسم</th>
+                        <th>الوصف</th>
+                        <th>الأسعار</th>
+                        <th>الميزات</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="tool-name">Lindy AI</td>
+                        <td>منصة لبناء وكلاء ذكية لأتمتة سير العمل. توفر واجهة بسيطة لإنشاء وكلاء بدون كود.</td>
+                        <td>
+                            <span class="price-tag price-free">مجاني (400 رصيد)</span>
+                            <span class="price-tag">$49.99/شهر (Pro)</span>
+                        </td>
+                        <td>
+                            <ul class="feature-list">
+                                <li>بناء وكلاء بدون كود</li>
+                                <li>5000+ مهمة شهرية (Pro)</li>
+                                <li>تكاملات واسعة</li>
+                                <li>سهولة الاستخدام</li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="tool-name">Relevance AI</td>
+                        <td>منصة لبناء فرق من الوكلاء الذاتية. توفر أدوات قوية لإدارة وكلاء متعددة وتنسيق عملها.</td>
+                        <td>
+                            <span class="price-tag price-free">مجاني</span>
+                            <span class="price-tag">$19-$599/شهر</span>
+                        </td>
+                        <td>
+                            <ul class="feature-list">
+                                <li>فرق وكلاء متعددة</li>
+                                <li>300,000 رصيد شهري (Business)</li>
+                                <li>نظام متعدد الوكلاء</li>
+                                <li>مركز نشاط متقدم</li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="tool-name">Zapier Central (Agents)</td>
+                        <td>توسيع لمنصة Zapier الشهيرة. يتيح إنشاء وكلاء ذكية تتحكم في 8000+ تطبيق.</td>
+                        <td>
+                            <span class="price-tag price-free">تجربة مجانية</span>
+                            <span class="price-tag">$20+/شهر</span>
+                        </td>
+                        <td>
+                            <ul class="feature-list">
+                                <li>8000+ تطبيق متكامل</li>
+                                <li>وكلاء ذكية للأتمتة</li>
+                                <li>سهولة الاستخدام</li>
+                                <li>دعم قوي</li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="tool-name">UiPath</td>
+                        <td>منصة متكاملة لأتمتة العمليات المؤسسية. تتيح تنسيق المهام بين الوكلاء الذكيين والروبوتات والبشر.</td>
+                        <td>
+                            <span class="price-tag price-free">خطة مجانية</span>
+                            <span class="price-tag">$25+/شهر</span>
+                        </td>
+                        <td>
+                            <ul class="feature-list">
+                                <li>أتمتة العمليات المعقدة</li>
+                                <li>تنسيق متعدد الوكلاء</li>
+                                <li>دعم المؤسسات</li>
+                                <li>أمان عالي</li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="tool-name">ClickUp AI</td>
+                        <td>أداة إدارة مشاريع مع مساعد ذكاء اصطناعي مدمج يساعد في التخطيط وكتابة المحتوى وتلخيص المهام.</td>
+                        <td>
+                            <span class="price-tag">$5+/شهر</span>
+                        </td>
+                        <td>
+                            <ul class="feature-list">
+                                <li>إدارة مشاريع متقدمة</li>
+                                <li>مساعد ذكي مدمج</li>
+                                <li>تلخيص تلقائي</li>
+                                <li>كتابة محتوى ذكية</li>
+                            </ul>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="use-cases">
+                <h4>حالات الاستخدام:</h4>
+                <ul>
+                    <li>أتمتة سير عمل المبيعات والتسويق</li>
+                    <li>إدارة العملاء والمتابعة التلقائية</li>
+                    <li>معالجة البيانات والتقارير</li>
+                    <li>تنسيق العمليات بين الأقسام المختلفة</li>
+                    <li>تقليل الأخطاء البشرية والتكاليف</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- TAB 5: وكلاء الواجهات -->
+        <div id="ui-agents" class="tab-content">
+            <h3>وكلاء الواجهات الرسومية (UI/Computer Use Agents)</h3>
+            
+            <div class="category-description">
+                <h4>ما هي وكلاء الواجهات؟</h4>
+                <p>
+                    هي وكلاء متخصصة في التفاعل مع الواجهات الرسومية والتطبيقات. يمكنها "رؤية" الشاشة والتفاعل معها مثل الإنسان تماماً - النقر على الأزرار، ملء النماذج، التنقل بين الصفحات، إلخ.
+                </p>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>الاسم</th>
+                        <th>الوصف</th>
+                        <th>الأسعار</th>
+                        <th>الميزات</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="tool-name">Skyvern</td>
+                        <td>أداة متخصصة في أتمتة المتصفح والويب. تستخدم الرؤية الحاسوبية والذكاء الاصطناعي للتفاعل مع أي موقع ويب.</td>
+                        <td>
+                            <span class="badge badge-opensource">مفتوح المصدر</span>
+                            <span class="price-tag">$0.05 لكل خطوة (Cloud)</span>
+                        </td>
+                        <td>
+                            <ul class="feature-list">
+                                <li>أتمتة متصفح ذكية</li>
+                                <li>رؤية حاسوبية متقدمة</li>
+                                <li>تسعير شفاف</li>
+                                <li>نسخة مفتوحة المصدر مجانية</li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="tool-name">Adept AI (UI Automation)</td>
+                        <td>متخصصة في أتمتة الواجهات الرسومية. تستطيع استخدام أي برنامج أو تطبيق ويب مثل الإنسان.</td>
+                        <td><span class="price-tag price-enterprise">تسعير مخصص</span></td>
+                        <td>
+                            <ul class="feature-list">
+                                <li>أتمتة واجهات رسومية</li>
+                                <li>دعم تطبيقات سطح المكتب</li>
+                                <li>دعم تطبيقات الويب</li>
+                                <li>تكامل مع الأدوات الموجودة</li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="tool-name">Browser-use</td>
+                        <td>مكتبة مفتوحة المصدر لأتمتة المتصفح باستخدام الذكاء الاصطناعي. توفر واجهة برمجية بسيطة للتحكم في المتصفح.</td>
+                        <td><span class="badge badge-opensource">مفتوح المصدر</span></td>
+                        <td>
+                            <ul class="feature-list">
+                                <li>أتمتة متصفح مفتوحة المصدر</li>
+                                <li>سهلة التكامل</li>
+                                <li>مجانية تماماً</li>
+                                <li>مرنة وقابلة للتخصيص</li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="tool-name">OpenHands (OpenDevin)</td>
+                        <td>وكيل ذكية مفتوحة المصدر لهندسة البرمجيات. يمكنها استخدام أدوات المطورين والتفاعل مع الواجهات.</td>
+                        <td>
+                            <span class="badge badge-opensource">مفتوح المصدر</span>
+                            <span class="price-tag">Cloud متاح</span>
+                        </td>
+                        <td>
+                            <ul class="feature-list">
+                                <li>بديل مفتوح المصدر لـ Devin</li>
+                                <li>أرخص بكثير</li>
+                                <li>قابلة للاستضافة الذاتية</li>
+                                <li>دعم مجتمع قوي</li>
+                            </ul>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="use-cases">
+                <h4>حالات الاستخدام:</h4>
+                <ul>
+                    <li>أتمتة اختبار التطبيقات (Web Testing)</li>
+                    <li>كشط البيانات من مواقع الويب</li>
+                    <li>ملء النماذج والتقارير تلقائياً</li>
+                    <li>أتمتة عمليات الأعمال اليدوية</li>
+                    <li>التفاعل مع التطبيقات القديمة بدون API</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- TAB 6: Open-Source Agents -->
+            <div id="opensource" class="tab-content">
+                <h3>Open-Source AI Agents (الوكلاء مفتوحة المصدر)</h3>
+
+                <div class="category-description">
+                    <h4>لماذا Open-Source Agents؟</h4>
+                    <p>
+                        الوكلاء مفتوحة المصدر توفر حرية كاملة في التخصيص
+                        والاستضافة الذاتية والتحكم الكامل. بدلاً من الاعتماد على
+                        خدمات خارجية، يمكنك استضافة الوكيل على خوادمك الخاصة
+                        وتعديله حسب احتياجاتك. هذا يوفر توفيراً كبيراً في
+                        التكاليف على المدى الطويل.
+                    </p>
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>الاسم</th>
+                            <th>الوصف والقوة</th>
+                            <th>متطلبات التشغيل</th>
+                            <th>طريقة التشغيل</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="tool-name">OpenHands<br>(سابقاً
+                                OpenDevin)</td>
+                            <td><strong>القوة:</strong> وكيل هندسة برمجيات
+                                متقدمة جداً. البديل المفتوح الأقوى لـ Devin AI.
+                                قادرة على فهم المشاريع الكبيرة وتنفيذ مهام
+                                برمجية معقدة
+                                جداً.<br><br><strong>الميزات:</strong><br>• فهم
+                                عميق للمشاريع<br>• تنفيذ مهام برمجية معقدة<br>•
+                                دعم Docker والاستضافة الذاتية<br>• مجتمع نشط
+                                وتطوير مستمر</td>
+                            <td><strong>الحد الأدنى:</strong><br>• 4GB RAM<br>•
+                                Docker<br>• Python 3.12+<br><br><strong>الموصى
+                                    به:</strong><br>• 16GB RAM<br>• GPU
+                                (اختياري)<br>• Linux/Mac/WSL<br>• CPU حديث (4+
+                                cores)</td>
+                            <td><strong>التثبيت السريع:</strong><br><div
+                                    class="code-block">uv tool install openhands
+                                    --python 3.12<br>openhands
+                                    serve</div><br><strong>مع
+                                    GPU:</strong><br><div
+                                    class="code-block">openhands serve
+                                    --gpu</div><br><strong>Docker:</strong><br><div
+                                    class="code-block">docker pull
+                                    docker.openhands.dev/openhands/runtime:1.1<br>docker
+                                    run -it --rm -p 3000:3000
+                                    docker.openhands.dev/openhands/openhands:1.1</div><br><a
+                                    href="https://github.com/All-Hands-AI/OpenHands"
+                                    target="_blank">GitHub</a> | <a
+                                    href="https://docs.openhands.dev"
+                                    target="_blank">الدليل</a></td>
+                        </tr>
+                        <tr>
+                            <td class="tool-name">Cline</td>
+                            <td><strong>القوة:</strong> وكيل برمجية مفتوحة
+                                المصدر تعمل مباشرة في VS Code. تركز على
+                                الإنتاجية العالية والتكامل السلس. أكثر من 4
+                                ملايين
+                                تثبيت.<br><br><strong>الميزات:</strong><br>•
+                                تكامل مباشر مع VS Code<br>• إنشاء وتعديل
+                                ملفات<br>• تنفيذ أوامر الطرفية<br>• استخدام
+                                المتصفح<br>• دعم MCP servers</td>
+                            <td><strong>الحد الأدنى:</strong><br>• VS Code<br>•
+                                Node.js 18+<br>• 2GB RAM<br><br><strong>الموصى
+                                    به:</strong><br>• 8GB RAM<br>• SSD سريع<br>•
+                                اتصال إنترنت جيد</td>
+                            <td><strong>التثبيت:</strong><br>1. افتح VS
+                                Code<br>2. اذهب إلى Extensions<br>3. ابحث عن
+                                "Cline"<br>4. اضغط Install<br><br><strong>أو من
+                                    CLI:</strong><br><div class="code-block">npm
+                                    install -g @cline/cli</div><br><a
+                                    href="https://github.com/cline/cline"
+                                    target="_blank">GitHub</a> | <a
+                                    href="https://cline.bot"
+                                    target="_blank">الموقع</a></td>
+                        </tr>
+                        <tr>
+                            <td class="tool-name">Suna</td>
+                            <td><strong>القوة:</strong> وكيل عام مفتوحة المصدر
+                                تعمل في المتصفح. قادرة على تنفيذ مهام متعددة
+                                الأغراض بما في ذلك البحث والتحليل
+                                والأتمتة.<br><br><strong>الميزات:</strong><br>•
+                                واجهة ويب سهلة الاستخدام<br>• دعم Supabase
+                                للمصادقة<br>• أتمتة المتصفح (Playwright)<br>•
+                                دعم Redis للـ caching<br>• استضافة ذاتية
+                                كاملة</td>
+                            <td><strong>المتطلبات الأساسية:</strong><br>•
+                                Supabase project<br>• Redis database<br>•
+                                Daytona sandbox<br>• Python 3.11+<br>• Node.js
+                                18+<br><br><strong>الموصى به:</strong><br>• 8GB
+                                RAM<br>• 2+ CPU cores<br>• 20GB storage<br>• API
+                                keys: Anthropic/OpenAI</td>
+                            <td><strong>التثبيت:</strong><br><div
+                                    class="code-block">git clone
+                                    https://github.com/AgentSuna/Suna.git<br>cd
+                                    suna<br>cp .env.example
+                                    .env</div><br><strong>تعديل .env
+                                    بـ:</strong><br>• SUPABASE_URL<br>•
+                                REDIS_HOST<br>• DAYTONA_API_KEY<br>•
+                                ANTHROPIC_API_KEY<br><br><strong>التشغيل:</strong><br><div
+                                    class="code-block">cd frontend && npm
+                                    install && npm run dev<br>cd ../backend &&
+                                    pip install -r requirements.txt && python
+                                    api.py</div><br><a
+                                    href="https://github.com/AgentSuna/Suna"
+                                    target="_blank">GitHub</a></td>
+                        </tr>
+                        <tr>
+                            <td class="tool-name">Aider</td>
+                            <td><strong>القوة:</strong> أداة CLI مفتوحة المصدر
+                                لـ pair programming مع LLMs. متخصصة في تطوير
+                                الكود من سطر الأوامر. خفيفة وسريعة
+                                جداً.<br><br><strong>الميزات:</strong><br>• Pair
+                                programming مع AI<br>• دعم جميع نماذج LLM<br>•
+                                سهولة التكامل<br>• سريعة وخفيفة الوزن</td>
+                            <td><strong>الحد الأدنى:</strong><br>• Python
+                                3.8-3.13<br>• 1GB RAM<br><br><strong>الموصى
+                                    به:</strong><br>• Python 3.11+<br>• 4GB
+                                RAM<br>• Git</td>
+                            <td><strong>التثبيت:</strong><br><div
+                                    class="code-block">pip install
+                                    aider-ai</div><br><strong>الاستخدام:</strong><br><div
+                                    class="code-block">aider<br>aider --model
+                                    gpt-4<br>aider --model
+                                    claude-3-5-sonnet</div><br><a
+                                    href="https://aider.chat"
+                                    target="_blank">الموقع</a> | <a
+                                    href="https://github.com/aider-ai/aider"
+                                    target="_blank">GitHub</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="note" style="margin-top: 30px;">
+                    <strong>ملاحظة مهمة:</strong> جميع هذه الأدوات مفتوحة المصدر
+                    وتعمل بشكل محلي. التكاليف الوحيدة تأتي من:
+                    <ul style="margin-top: 10px; margin-right: 20px;">
+                        <li>استخدام نماذج LLM المدفوعة (GPT-4, Claude, إلخ)</li>
+                        <li>خدمات الاستضافة (إذا اخترت استضافة سحابية)</li>
+                        <li>خدمات إضافية (Supabase, Redis, إلخ)</li>
+                    </ul>
+                </div>
+
+                <h4
+                    style="color: #667eea; margin-top: 30px; margin-bottom: 20px;">مقارنة
+                    سريعة</h4>
+
+                <div class="spec-grid">
+                    <div class="spec-card">
+                        <h5>OpenHands</h5>
+                        <p><strong>الأفضل لـ:</strong> مشاريع هندسة برمجيات
+                            معقدة</p>
+                        <p><strong>الصعوبة:</strong> متوسطة</p>
+                        <p><strong>الأداء:</strong> عالي جداً</p>
+                        <p><strong>التكلفة:</strong> مجانية (+ تكلفة LLM)</p>
+                    </div>
+                    <div class="spec-card">
+                        <h5>Cline</h5>
+                        <p><strong>الأفضل لـ:</strong> التطوير اليومي في VS
+                            Code</p>
+                        <p><strong>الصعوبة:</strong> سهلة جداً</p>
+                        <p><strong>الأداء:</strong> عالي</p>
+                        <p><strong>التكلفة:</strong> مجانية</p>
+                    </div>
+                    <div class="spec-card">
+                        <h5>Suna</h5>
+                        <p><strong>الأفضل لـ:</strong> وكيل عام متعددة
+                            الأغراض</p>
+                        <p><strong>الصعوبة:</strong> متوسطة</p>
+                        <p><strong>الأداء:</strong> جيد</p>
+                        <p><strong>التكلفة:</strong> مجانية + بنية تحتية</p>
+                    </div>
+                    <div class="spec-card">
+                        <h5>Aider</h5>
+                        <p><strong>الأفضل لـ:</strong> Pair programming سريع</p>
+                        <p><strong>الصعوبة:</strong> سهلة</p>
+                        <p><strong>الأداء:</strong> سريع جداً</p>
+                        <p><strong>التكلفة:</strong> مجانية</p>
+                    </div>
+                </div>
+            </div>
+
+<!-- TAB 7: بناء AI Agent الخاص -->
+            <div id="build-agent" class="tab-content">
+                <h3>بناء AI Agent خاص بشركتك</h3>
+
+                <div class="category-description">
+                    <h4>هل تريد بناء وكيل ذكية مخصصة؟</h4>
+                    <p>
+                        إذا كنت تريد بناء وكيل ذكية مخصصة تماماً لاحتياجات
+                        شركتك، ستحتاج إلى بنية تحتية قوية، فريق متخصص، وخطة
+                        واضحة. هذا القسم يشرح كل ما تحتاجه.
+                    </p>
+                </div>
+
+                <h4 style="color: #667eea; margin: 30px 0 20px 0;">1. متطلبات
+                    البنية التحتية (Infrastructure)</h4>
+
+                <div class="spec-grid">
+                    <div class="spec-card">
+                        <h5>🖥️ خوادم الحوسبة</h5>
+                        <p><strong>للتطوير:</strong></p>
+                        <p>• 2-4 خوادم بـ 16GB RAM و 8 CPU cores</p>
+                        <p><strong>للإنتاج:</strong></p>
+                        <p>• 4-8 خوادم بـ 32GB RAM و 16 CPU cores</p>
+                        <p>• Load balancer</p>
+                        <p>• Auto-scaling</p>
+                    </div>
+                    <div class="spec-card">
+                        <h5>🎮 خوادم GPU (اختياري لكن موصى)</h5>
+                        <p><strong>للاستدلال السريع:</strong></p>
+                        <p>• NVIDIA A100 أو H100</p>
+                        <p>• 2-4 GPUs للبدء</p>
+                        <p>• 8+ GPUs للإنتاج</p>
+                        <p><strong>التكلفة:</strong> $1000-5000/شهر</p>
+                    </div>
+                    <div class="spec-card">
+                        <h5>💾 قواعد البيانات</h5>
+                        <p><strong>الأساسية:</strong></p>
+                        <p>• PostgreSQL (للبيانات الرئيسية)</p>
+                        <p>• Redis (للـ caching)</p>
+                        <p>• Vector DB (Pinecone/Weaviate)</p>
+                        <p><strong>التكلفة:</strong> $200-500/شهر</p>
+                    </div>
+                    <div class="spec-card">
+                        <h5>🌐 خدمات إضافية</h5>
+                        <p><strong>المطلوبة:</strong></p>
+                        <p>• Kubernetes للـ orchestration</p>
+                        <p>• Docker registry</p>
+                        <p>• Monitoring (Prometheus, Grafana)</p>
+                        <p>• Logging (ELK Stack)</p>
+                    </div>
+                </div>
+
+                <h4 style="color: #667eea; margin: 30px 0 20px 0;">2. الخدمات
+                    والـ APIs المطلوبة</h4>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>الخدمة</th>
+                            <th>الوصف</th>
+                            <th>التكلفة التقريبية</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="tool-name">LLM Provider</td>
+                            <td>OpenAI API أو Anthropic أو Google Gemini. اختر
+                                بناءً على احتياجاتك.</td>
+                            <td>$500-5000/شهر</td>
+                        </tr>
+                        <tr>
+                            <td class="tool-name">Vector Database</td>
+                            <td>Pinecone أو Weaviate أو Milvus للـ embeddings
+                                والـ semantic search.</td>
+                            <td>$100-500/شهر</td>
+                        </tr>
+                        <tr>
+                            <td class="tool-name">Authentication</td>
+                            <td>Auth0 أو Firebase للمصادقة والتفويض.</td>
+                            <td>$100-300/شهر</td>
+                        </tr>
+                        <tr>
+                            <td class="tool-name">Monitoring & Logging</td>
+                            <td>Datadog أو New Relic أو ELK Stack.</td>
+                            <td>$200-1000/شهر</td>
+                        </tr>
+                        <tr>
+                            <td class="tool-name">CDN & Storage</td>
+                            <td>AWS S3 أو Google Cloud Storage للملفات.</td>
+                            <td>$50-200/شهر</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h4 style="color: #667eea; margin: 30px 0 20px 0;">3. الفريق
+                    المطلوب</h4>
+
+                <div class="spec-grid">
+                    <div class="spec-card">
+                        <h5>👨‍💼 مدير المشروع (1)</h5>
+                        <p>• إدارة المشروع والجدول الزمني</p>
+                        <p>• التواصل مع أصحاب المصلحة</p>
+                        <p>• تتبع الميزانية</p>
+                    </div>
+                    <div class="spec-card">
+                        <h5>🤖 مهندس ML/AI (2-3)</h5>
+                        <p>• بناء نماذج الـ AI</p>
+                        <p>• تحسين الأداء</p>
+                        <p>• البحث والتطوير</p>
+                    </div>
+                    <div class="spec-card">
+                        <h5>💻 مهندس Backend (2-3)</h5>
+                        <p>• بناء APIs والبنية التحتية</p>
+                        <p>• إدارة قواعد البيانات</p>
+                        <p>• الأمان والأداء</p>
+                    </div>
+                    <div class="spec-card">
+                        <h5>🎨 مهندس Frontend (1-2)</h5>
+                        <p>• بناء واجهة المستخدم</p>
+                        <p>• تجربة المستخدم</p>
+                        <p>• التكامل مع Backend</p>
+                    </div>
+                    <div class="spec-card">
+                        <h5>🔒 مهندس DevOps (1)</h5>
+                        <p>• إدارة البنية التحتية</p>
+                        <p>• CI/CD pipelines</p>
+                        <p>• الأمان والنسخ الاحتياطي</p>
+                    </div>
+                    <div class="spec-card">
+                        <h5>🧪 مهندس QA (1-2)</h5>
+                        <p>• الاختبار والجودة</p>
+                        <p>• اختبار الأداء</p>
+                        <p>• توثيق الأخطاء</p>
+                    </div>
+                </div>
+
+                <h4 style="color: #667eea; margin: 30px 0 20px 0;">4. الخطوات
+                    التفصيلية لبناء AI Agent</h4>
+
+                <div class="note"
+                    style="background: #e7f3ff; border-right-color: #667eea;">
+                    <strong>المرحلة 1: التخطيط والتصميم (4-6 أسابيع)</strong>
+                    <div style="margin-top: 15px; margin-right: 20px;">
+                        <p><strong>الخطوة 1:</strong> تحديد الهدف والنطاق</p>
+                        <ul style="margin: 10px 0 10px 20px; list-style: disc;">
+                            <li>ما هي المهام التي سيقوم بها الوكيل؟</li>
+                            <li>من هم المستخدمون؟</li>
+                            <li>ما هي متطلبات الأداء؟</li>
+                        </ul>
+                        <p><strong>الخطوة 2:</strong> تصميم البنية المعمارية</p>
+                        <ul style="margin: 10px 0 10px 20px; list-style: disc;">
+                            <li>اختر أطر العمل (LangChain, AutoGen, CrewAI)</li>
+                            <li>صمم تدفق البيانات</li> <li>حدد نقاط التكامل</li>
+                        </ul> <p><strong>الخطوة 3:</strong> تحديد متطلبات
+                            البيانات</p> <ul
+                            style="margin: 10px 0 10px 20px; list-style: disc;">
+                            <li>ما هي البيانات المطلوبة؟</li> <li>كيف سيتم جمعها
+                                وتنظيفها؟</li> <li>كيف سيتم تخزينها؟</li> </ul>
+                    </div> </div> <div class="note"
+                    style="background: #fff3cd; border-right-color: #ffc107;">
+                    <strong>المرحلة 2: التطوير الأساسي (8-12 أسبوع)</strong>
+                    <div style="margin-top: 15px; margin-right: 20px;">
+                        <p><strong>الخطوة 1:</strong> بناء النموذج الأولي
+                            (Prototype)</p> <div class="code-block">من LangChain
+                            أو CrewAI أو AutoGen</div> <p><strong>الخطوة
+                                2:</strong> بناء APIs والبنية التحتية</p> <ul
+                            style="margin: 10px 0 10px 20px; list-style: disc;">
+                            <li>FastAPI أو Flask للـ backend</li> <li>PostgreSQL
+                                + Redis للبيانات</li> <li>Docker للـ
+                                containerization</li> </ul> <p><strong>الخطوة
+                                3:</strong> بناء الواجهة الأمامية</p> <ul
+                            style="margin: 10px 0 10px 20px; list-style: disc;">
+                            <li>React أو Vue.js</li> <li>WebSocket للتواصل
+                                الفوري</li> <li>Monitoring dashboard</li> </ul>
+                    </div> </div> <div class="note"
+                    style="background: #e2e3e5; border-right-color: #667eea;">
+                    <strong>المرحلة 3: الاختبار والتحسين (4-8 أسابيع)</strong>
+                    <div style="margin-top: 15px; margin-right: 20px;">
+                        <p><strong>الخطوة 1:</strong> اختبار الأداء</p> <ul
+                            style="margin: 10px 0 10px 20px; list-style: disc;">
+                            <li>اختبار الحمل (Load Testing)</li> <li>اختبار
+                                الاستجابة (Response Time)</li> <li>اختبار الدقة
+                                (Accuracy)</li> </ul> <p><strong>الخطوة
+                                2:</strong> الاختبار الأمني</p> <ul
+                            style="margin: 10px 0 10px 20px; list-style: disc;">
+                            <li>اختبار الثغرات الأمنية</li> <li>اختبار التفويض
+                                والمصادقة</li> <li>اختبار حماية البيانات</li>
+                        </ul> <p><strong>الخطوة 3:</strong> تحسين الأداء</p> <ul
+                            style="margin: 10px 0 10px 20px; list-style: disc;">
+                            <li>تحسين استخدام الموارد</li> <li>تحسين سرعة
+                                الاستجابة</li> <li>تحسين دقة النتائج</li> </ul>
+                    </div> </div> <div class="recommendation-box"
+                    style="margin-top: 30px;"> <h4>المرحلة 4: النشر والصيانة
+                        (مستمر)</h4> <ul> <li><strong>النشر:</strong> استخدم
+                            Kubernetes و CI/CD pipelines</li>
+                        <li><strong>المراقبة:</strong> استخدم Prometheus و
+                            Grafana</li> <li><strong>التحديثات:</strong> تحديثات
+                            منتظمة للنماذج والخوارزميات</li>
+                        <li><strong>الدعم:</strong> فريق دعم 24/7</li> </ul>
+                </div> <h4 style="color: #667eea; margin: 30px 0 20px 0;">5.
+                    الميزانية الإجمالية المتوقعة</h4> <table> <thead> <tr>
+                            <th>البند</th> <th>التكلفة الشهرية</th> <th>التكلفة
+                                السنوية</th> <th>ملاحظات</th> </tr> </thead>
+                    <tbody> <tr> <td><strong>الفريق (7-9 أشخاص)</strong></td>
+                            <td>$35,000 - $50,000</td> <td>$420,000 -
+                                $600,000</td> <td>رواتب المهندسين</td> </tr>
+                        <tr> <td><strong>البنية التحتية</strong></td> <td>$3,000
+                                - $8,000</td> <td>$36,000 - $96,000</td>
+                            <td>خوادم + GPU + قواعد بيانات</td> </tr> <tr>
+                            <td><strong>APIs والخدمات</strong></td> <td>$1,500 -
+                                $5,000</td> <td>$18,000 - $60,000</td> <td>LLM +
+                                Monitoring + Storage</td> </tr> <tr>
+                            <td><strong>الأدوات والترخيصات</strong></td>
+                            <td>$500 - $1,500</td> <td>$6,000 - $18,000</td>
+                            <td>IDEs + Testing Tools</td> </tr> <tr>
+                            <td><strong>التدريب والتطوير</strong></td> <td>$500
+                                - $1,000</td> <td>$6,000 - $12,000</td>
+                            <td>دورات تدريبية</td> </tr> <tr
+                            style="background: #f0f0f0; font-weight: bold;">
+                            <td>الإجمالي</td> <td>$40,500 - $65,500</td>
+                            <td>$486,000 - $786,000</td> <td>السنة الأولى</td>
+                        </tr> </tbody> </table> <div class="note"
+                    style="margin-top: 30px;"> <strong>ملاحظات مهمة:</strong>
+                    <ul style="margin-top: 10px; margin-right: 20px;">
+                        <li>التكاليف أعلاه للسنة الأولى (تطوير + تشغيل)</li>
+                        <li>السنوات اللاحقة ستكون أرخص (بدون تكاليف تطوير
+                            كبيرة)</li> <li>يمكن تقليل التكاليف باستخدام نماذج
+                            مفتوحة المصدر بدلاً من APIs المدفوعة</li>
+                        <li>الاستثمار يعود بسرعة من خلال زيادة الإنتاجية
+                            والتوفير في التكاليف</li> </ul> </div> </div>
+
+<div id="comparison" class="tab-content">
+            <h3>مقارنة شاملة ومتقدمة</h3>
+
+            <div class="recommendation-box">
+                <h4>توصيات لشركة برمجة مواقع</h4>
+                <ul>
+                    <li><strong>قسم التطوير:</strong> استخدم Cursor أو Windsurf لكل مطور + CrewAI للمشاريع المعقدة</li>
+                    <li><strong>قسم الاختبار (QA):</strong> استخدم Skyvern أو Browser-use لأتمتة الاختبارات</li>
+                    <li><strong>إدارة المشاريع:</strong> استخدم ClickUp AI أو Lindy AI لأتمتة سير العمل</li>
+                    <li><strong>المشاريع الكبيرة:</strong> استخدم Devin أو OpenHands للمشاريع المعقدة جداً</li>
+                    <li><strong>البحث والتطوير:</strong> استخدم LangChain + AutoGen لبناء حلول مخصصة</li>
+                </ul>
+            </div>
+
+            <h4 style="color: #667eea; margin-top: 30px; margin-bottom: 20px;">جدول مقارنة شامل</h4>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>الفئة</th>
+                        <th>الأداة</th>
+                        <th>السعر</th>
+                        <th>الاستقلالية</th>
+                        <th>سهولة الاستخدام</th>
+                        <th>الأفضل لـ</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>وكلاء عامون</strong></td>
+                        <td>Manus</td>
+                        <td>اشتراك</td>
+                        <td style="color: #28a745;">عالي جداً</td>
+                        <td style="color: #28a745;">سهل جداً</td>
+                        <td>تطبيقات كاملة</td>
+                    </tr>
+                    <tr>
+                        <td><strong>وكلاء عامون</strong></td>
+                        <td>Devin AI</td>
+                        <td>$500/شهر</td>
+                        <td style="color: #28a745;">عالي جداً</td>
+                        <td style="color: #ffc107;">متوسط</td>
+                        <td>مشاريع معقدة</td>
+                    </tr>
+                    <tr>
+                        <td><strong>محررات أكواد</strong></td>
+                        <td>Cursor</td>
+                        <td>$20/شهر</td>
+                        <td style="color: #ffc107;">متوسط</td>
+                        <td style="color: #28a745;">سهل جداً</td>
+                        <td>التطوير اليومي</td>
+                    </tr>
+                    <tr>
+                        <td><strong>محررات أكواد</strong></td>
+                        <td>Windsurf</td>
+                        <td>$15/شهر</td>
+                        <td style="color: #ffc107;">متوسط</td>
+                        <td style="color: #28a745;">سهل جداً</td>
+                        <td>تطوير برسعر أقل</td>
+                    </tr>
+                    <tr>
+                        <td><strong>أطر عمل</strong></td>
+                        <td>CrewAI</td>
+                        <td>مجاني</td>
+                        <td style="color: #ffc107;">متوسط</td>
+                        <td style="color: #ffc107;">متوسط</td>
+                        <td>فرق وكلاء</td>
+                    </tr>
+                    <tr>
+                        <td><strong>أطر عمل</strong></td>
+                        <td>LangChain</td>
+                        <td>مجاني</td>
+                        <td style="color: #ffc107;">متوسط</td>
+                        <td style="color: #ffc107;">متوسط</td>
+                        <td>وكلاء مخصصة</td>
+                    </tr>
+                    <tr>
+                        <td><strong>أتمتة أعمال</strong></td>
+                        <td>Lindy AI</td>
+                        <td>$49.99/شهر</td>
+                        <td style="color: #28a745;">عالي</td>
+                        <td style="color: #28a745;">سهل جداً</td>
+                        <td>أتمتة سير العمل</td>
+                    </tr>
+                    <tr>
+                        <td><strong>أتمتة أعمال</strong></td>
+                        <td>Zapier Central</td>
+                        <td>$20+/شهر</td>
+                        <td style="color: #28a745;">عالي</td>
+                        <td style="color: #28a745;">سهل جداً</td>
+                        <td>تكامل تطبيقات</td>
+                    </tr>
+                    <tr>
+                        <td><strong>وكلاء واجهات</strong></td>
+                        <td>Skyvern</td>
+                        <td>$0.05/خطوة</td>
+                        <td style="color: #28a745;">عالي</td>
+                        <td style="color: #ffc107;">متوسط</td>
+                        <td>أتمتة المتصفح</td>
+                    </tr>
+                    <tr>
+                        <td><strong>وكلاء واجهات</strong></td>
+                        <td>OpenHands</td>
+                        <td>مجاني</td>
+                        <td style="color: #ffc107;">متوسط</td>
+                        <td style="color: #ffc107;">متوسط</td>
+                        <td>بديل مفتوح</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h4 style="color: #667eea; margin-top: 30px; margin-bottom: 20px;">مصفوفة القرار</h4>
+
+            <div class="comparison-grid">
+                <div class="comparison-card">
+                    <h5>🎯 تطوير سريع يومي</h5>
+                    <p><strong>الخيار الأفضل:</strong> Cursor أو Windsurf</p>
+                    <p><strong>السبب:</strong> سهولة الاستخدام والسعر المعقول والإنتاجية العالية.</p>
+                </div>
+                <div class="comparison-card">
+                    <h5>🏗️ مشاريع معقدة جداً</h5>
+                    <p><strong>الخيار الأفضل:</strong> Devin AI أو Manus</p>
+                    <p><strong>السبب:</strong> استقلالية عالية جداً وقدرة على التعامل مع التعقيد.</p>
+                </div>
+                <div class="comparison-card">
+                    <h5>🤖 بناء حلول مخصصة</h5>
+                    <p><strong>الخيار الأفضل:</strong> LangChain + CrewAI</p>
+                    <p><strong>السبب:</strong> مرونة عالية وتكلفة منخفضة وتحكم كامل.</p>
+                </div>
+                <div class="comparison-card">
+                    <h5>⚙️ أتمتة عمليات الأعمال</h5>
+                    <p><strong>الخيار الأفضل:</strong> Lindy AI أو Zapier Central</p>
+                    <p><strong>السبب:</strong> سهولة الاستخدام والتكامل مع الأدوات الموجودة.</p>
+                </div>
+                <div class="comparison-card">
+                    <h5>🧪 اختبار واختبار الويب</h5>
+                    <p><strong>الخيار الأفضل:</strong> Skyvern أو Browser-use</p>
+                    <p><strong>السبب:</strong> متخصصة في أتمتة المتصفح والويب.</p>
+                </div>
+                <div class="comparison-card">
+                    <h5>💰 الميزانية محدودة</h5>
+                    <p><strong>الخيار الأفضل:</strong> TRAE + CrewAI + Skyvern</p>
+                    <p><strong>السبب:</strong> جميعها مجانية أو رخيصة جداً.</p>
+                </div>
+            </div>
+
+            <div class="note" style="margin-top: 30px;">
+                <strong>ملاحظة استراتيجية:</strong> لا تختر أداة واحدة فقط. الاستراتيجية الأفضل هي استخدام مزيج من الأدوات.
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2026 بحث شامل عن أنظمة الذكاء الاصطناعي الوكيل | تم إعداده بواسطة Manus AI</p>
+            <p style="margin-top: 10px; font-size: 0.9em;">آخر تحديث: يناير 2026</p>
+        </footer>
+    </div>
+
+    <script>
+        function switchTab(event, tabName) {
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => {
+                content.classList.remove('active');
+            });
+
+            const buttons = document.querySelectorAll('.tab-button');
+            buttons.forEach(button => {
+                button.classList.remove('active');
+            });
+
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelector('.tab-button').classList.add('active');
+        });
+    </script>
+</body>
+</html>
